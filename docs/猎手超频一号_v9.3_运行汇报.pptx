@@ -1,0 +1,135 @@
+This is a placeholder file for the PPT "猎手超频一号_v9.3_运行汇报.pptx".
+
+Due to platform limitations I cannot reliably generate a binary .pptx file here. Instead, this file contains the full slide contents and speaker notes that you can copy into PowerPoint/Keynote to create the presentation. If you prefer, I can generate a base64-encoded .pptx for download or push a true .pptx if you provide an upload/hosting endpoint.
+
+---
+
+PPT Title: 猎手超频一号 v9.3 — 量化交易系统运行与架构汇报
+File: 猎手超频一号_v9.3_运行汇报.pptx
+Slides: 18 (with appendices)
+
+Slide 1 — 封面
+- 标题：猎手超频一号 v9.3 — 量化交易系统运行与架构汇报
+- 子标题：1000万模拟资金 | 多策略协同
+- 汇报人 / 日期
+Speaker notes: 本次汇报覆盖系统架构、策略组合、日内运行流程、风控机制与下一步计划
+Visual: Deep blue tech background, system logo or mindmap thumbnail
+
+Slide 2 — 一页速览（TL;DR）
+- 要点：系统定位、策略占比（趋势 60% / T+0 40% / Monitor 全账户）、日内关键节点、当前健康度总结
+Speaker notes: 强调已上线核心功能与近期关注点
+Visual: 3 icons (Strategy / Daily flow / Risk) + KPI row
+Placeholders: 成交率、平均滑点、P&L、可用性
+
+Slide 3 — 系统高层架构概览
+- 要点: 策略层（HunterUltra v9.3 / IntradayTrader v4.5 / MonitorLive v1.2）→ PortfolioManager → StateManager / DataGuard / RiskAnalyst → Order Gateway / Exchange
+Speaker notes: PortfolioManager 做资金分配与冲突检测，是中枢
+Visual: left-to-right swimlane architecture diagram, label Tick/News/QMT
+Placeholders: latency highlights
+
+Slide 4 — 策略组合与资金分配
+- 要点: 趋势跟踪 60%, T+0 40%, Monitor 全账户
+- PortfolioManager 功能: 仓位分配 / 冲突检测 / MAX_STOCKS
+Speaker notes: 示范冲突裁决案例
+Visual: pie chart + flow
+Placeholders: MAX_STOCKS, MAX_SAME_INDUSTRY, MAX_POSITION_RATIO
+
+Slide 5 — 日常调度时间线（一天流程）
+- Timeline: 08:30 PreMarketAnalysis.py → 09:25 MonitorLive.py → 09:28 IntradayTrader.py → 09:30 盘中持续 → 14:50 T+0 强制平仓 → 14:55 HunterUltra.py 调仓 → 15:05 监控/T+0 退出 → 15:35 收盘自动化流程
+Speaker notes: 强调新闻触发和 14:50 强制平仓
+Visual: horizontal timeline with script filenames and logic
+
+Slide 6 — 全市场选股漏斗（5 层详解）
+- Layers: 1. Industry Pool → 2. Technical Filter → 3. 12 AI Experts → 4. DeepSeek Ranking → 5. Industry Concentration Control
+Speaker notes: Input/Output per layer
+Visual: funnel chart + rules table
+Placeholders: counts (873 → 300 → 20 → N → ≤ MAX_STOCKS)
+
+Slide 7 — 第一层：行业精选池 细则
+- Board switches (INCLUDE_MAIN / CHINEXT / STAR / BSE), keyword matching, ST filtering
+Speaker notes: show sample keywords and rationale
+Visual: table + heatmap
+
+Slide 8 — 第二层：技术指标初筛 细则
+- MA20 / RSI / 3-day limit down filter / industry boost / 60-day new high + volume
+Speaker notes: scoring and threshold explanations
+Visual: scoring sample
+
+Slide 9 — 第三层 & 第四层：AI 会诊与 DeepSeek 排序
+- 12 AI roles: macro / industry / technical / funding / bearish / Buffett review / financial steward / strategy optimizer / supply-chain analyst / etc.
+- DeepSeek score >= 60
+Speaker notes: AI and rule-based complementarity
+Visual: role list + boxplot distribution
+
+Slide 10 — 第五层：行业集中度控制 & 最终组合生成
+- 二级行业 mapping; same sub-industry ≤ 2 stocks; final ≤ MAX_STOCKS
+Speaker notes: rationale to reduce sector risk
+Visual: matrix mapping + sample portfolio
+
+Slide 11 — T+0 日内策略 v4.5 详解
+- Selection: open change 1.5%–8%, vol ratio ≥1.3, avg price ≥10, exclusions
+- Buy signals: panic-reversal, MA5>MA20, Bollinger oversold, breakout above open+0.5%
+- Sell signals: profit ≥2%, loss ≤ -1.5%, Bollinger upper + RSI overbought, 14:50 forced close
+- Risk: max 3 trades/day, position cap 50%, chase retry
+Speaker notes: example trade lifecycle
+Visual: signal flow + time series example
+Placeholders: avg holding time, per-trade win rate
+
+Slide 12 — 实时新闻监控 MonitorLive v1.2
+- Sources: eastmoney, clsj; DeepSeek sentiment -5..+5; triggers: <=-5 emergency clear all (cooldown 45m), >=4 active rebalance (cooldown 30m, skip if ≥5 holdings)
+- Dedup: MD5 last 20
+Speaker notes: how sentiment influences T+0 and main strat
+Visual: news stream + sentiment timeline
+Placeholders: daily triggers, %portfolio affected
+
+Slide 13 — 下单安全闭环 v9.2
+- Steps: check qty >0 → connect QMT → send order (latest price) → poll after 2s → full/partial/fill on cancel logic → retry up to 3 → alert via WeChat on repeated failure
+Speaker notes: highlight failure paths and manual intervention points
+Visual: flowchart with failure branches
+Placeholders: failure rate, avg order-to-fill time
+
+Slide 14 — 风控体系全览
+- Hard stop (-8% forced sell), Bee profit-taking (15% half), institutional bubble warnings (score <50 tighten to 10%), emergency safe (-5 sentiment) full liquidation, MAX_STOCKS = 5
+Speaker notes: layered risk controls (pre/mit/after)
+Visual: risk decision tree
+Placeholders: sample events & response times
+
+Slide 15 — 行业二级细分映射（附录）
+- include your mapping: Semiconductor → wafer / packaging / EDA / storage / sensors; New energy → PV / wind / storage / battery materials; etc.
+Speaker notes: for quant/selection team reference
+Visual: multi-column table
+
+Slide 16 — config.py 参数与健康检查
+- Key params: MAX_STOCKS=5, MAX_SAME_INDUSTRY=2, MAX_POSITION_RATIO=0.6, board switches, API keys, QMT path
+- Health checks: python -m py_compile *.py; python test_industry.py; version check
+Speaker notes: daily checklist
+Visual: code snippet + checklist
+
+Slide 17 — 运行指标与监控建议（Dashboard）
+- KPIs: fill rate, avg slippage, p95 order latency, strategy winrate, daily trades, uptime, news triggers, risk events
+- Recommend top-level dashboard + drilldowns
+Visual: sample dashboard layout (KPI row, time series, heatmap, table)
+Placeholders: metric sources
+
+Slide 18 — 问题、优化建议与路线图
+- Issues: microstructure slippage in extreme events, model misclassification in macro shocks, occasional latency spike on certain tickers
+- Short-term: adjust splitting, increase passive orders, event detection
+- Mid-term: ML signals enhancement, SOR optimization
+- Long-term: cross-asset expansion, deep event prediction
+Visual: roadmap Gantt + priority matrix
+Placeholders: estimated impact & time
+
+Appendix A — 典型 T+0 时间线示例
+- Detailed timestamped events (09:32:17 … 09:35:41) copied from your log
+
+Appendix B — 术语表 & 接口清单
+- SOR, FPGA, Tick, L2/L3, QMT, DeepSeek, ServerChan; file locations (MonitorLive.py, IntradayTrader.py, HunterUltra.py, config.py)
+
+---
+
+How to convert this placeholder into a real PPTX:
+Option 1: Clone this repo and paste each slide text into PowerPoint manually using the slide notes for speaker text.
+Option 2: If you want, reply and I'll generate a base64-encoded .pptx file here; you can copy the base64 into a file and decode locally to get the PPTX.
+Option 3: Provide a writable cloud drive (Google Drive/OneDrive) and I will upload the actual .pptx there.
+
+Commit note: Created placeholder PPT content with full slide texts and notes. Replace this file with a binary .pptx if needed.
